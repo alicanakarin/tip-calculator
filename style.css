@@ -135,6 +135,15 @@
   font-weight: 600;
 }
 
+.error-message {
+  display: none;
+  color: #e17055;
+  font-family: var(--ff-space-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
 .input-group input {
   width: 100%;
   padding: 0.8rem 1rem 0.8rem 2.5rem;
@@ -154,10 +163,15 @@
   border-color: var(--clr-green100);
 }
 
+.input-group.error input {
+  border-color: #e17055;
+  color: #e17055;
+}
+
 .input-group .icon {
   position: absolute;
   left: 15px;
-  bottom: 12px;
+  top: 60px;
   color: var(--clr-grey300);
   pointer-events: none;
   font-size: 1.6rem;

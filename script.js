@@ -59,11 +59,24 @@ customTipInput.addEventListener("input", () => {
 
 // Number of people input değiştiğinde
 peopleInput.addEventListener("input", () => {
-  numberOfPeople = parseFloat(peopleInput.value) || 1;
+  numberOfPeople = parseFloat(peopleInput.value) || 0;
+  const errorMsg = document.getElementById("people-error");
+  const inputGroup = peopleInput.parentElement;
 
-  // Eğer 0 veya negatif ise 1 yap
-  if (numberOfPeople < 1) {
-    numberOfPeople = 1;
+  // Eğer 0 veya boş ise hata göster
+  if (numberOfPeople <= 0) {
+    inputGroup.classList.add("error");
+    errorMsg.style.display = "block";
+    peopleInput.style.borderColor = "#E17055";
+    peopleInput.style.color = "#E17055";
+    return;
+  } else {
+    // Hata durumunu kaldır
+    inputGroup.classList.remove("error");
+    errorMsg.style.display = "none";
+    peopleInput.style.borderColor = "";
+    peopleInput.style.color = "";
+    numberOfPeople = numberOfPeople < 1 ? 1 : numberOfPeople;
   }
 
   calculate();
